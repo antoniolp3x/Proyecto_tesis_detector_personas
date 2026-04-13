@@ -1,0 +1,6 @@
+venv/
+*.grib
+*.csv
+*.pt
+__pycache__/
+runs/
