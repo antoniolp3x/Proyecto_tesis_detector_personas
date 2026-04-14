@@ -10,14 +10,14 @@ def main():
 
     # Verificamos que la imagen exista
     if not os.path.exists(image_path):
-        print("❌ Error: La imagen no existe.")
+        print(" Error: La imagen no existe.")
         return
 
     # Cargar imagen
     image = cv2.imread(image_path)
 
     if image is None:
-        print("❌ Error: No se pudo cargar la imagen.")
+        print(" Error: No se pudo cargar la imagen.")
         return
 
     # Inicializar detector
@@ -49,18 +49,18 @@ def main():
             2
         )
 
-    print(f"👤 Personas detectadas: {count}")
+    print(f" Personas detectadas: {count}")
 
     # Crear carpeta results si no existe
     os.makedirs("results", exist_ok=True)
 
-    # Nombre con timestamp (MEJOR que sobrescribir)
+    
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     output_path = f"results/resultado_{timestamp}.jpg"
 
     # Guardar imagen procesada
     cv2.imwrite(output_path, image)
-    print(f"💾 Imagen guardada en: {output_path}")
+    print(f" Imagen guardada en: {output_path}")
 
     # Mostrar resultado
     cv2.imshow("Deteccion de Personas", image)

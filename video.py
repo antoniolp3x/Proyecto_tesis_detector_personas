@@ -5,7 +5,7 @@ from detector import PersonDetector
 
 def main():
 
-    #  Cambia aquí si quieres usar otro video
+    
     stream = VideoStream("test_video.mp4")
 
     detector = PersonDetector()
@@ -20,7 +20,7 @@ def main():
             frame = stream.read()
 
             if frame is None:
-                print("✅ Fin del video")
+                print(" Fin del video")
                 break
 
             detections = detector.detect(frame)
@@ -58,7 +58,7 @@ def main():
                 2
             )
 
-        # 🔥 Mostrar estado de pausa
+        #  Mostrar estado de pausa
         if frame is not None and paused:
             cv2.putText(
                 frame,
@@ -76,7 +76,7 @@ def main():
 
         key = cv2.waitKey(30) & 0xFF
 
-        # 🎮 Controles
+        #  Controles
         if key == ord('p'):
             paused = not paused  # alternar pausa
 

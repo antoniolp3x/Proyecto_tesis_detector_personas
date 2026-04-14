@@ -6,10 +6,10 @@ def main():
     cap = cv2.VideoCapture(0)
 
     if not cap.isOpened():
-        print("❌ No se pudo abrir la cámara")
+        print(" No se pudo abrir la cámara")
         return
 
-    print("✅ Cámara activada")
+    print(" Cámara activada")
 
     detector = PersonDetector()
 
@@ -17,11 +17,11 @@ def main():
         ret, frame = cap.read()
 
         if not ret:
-            print("❌ No se pudo leer frame")
+            print(" No se pudo leer frame")
             break
 
-        #  IMPORTANTE: si tu detector solo recibe ruta, hay que adaptarlo
-        detections = detector.detect(frame)  # <-- ideal (ver nota abajo)
+        # toma un frame
+        detections = detector.detect(frame)  
 
         count = 0
 
@@ -31,7 +31,7 @@ def main():
 
             count += 1
 
-            # Dibujar bounding box
+            # Dibuja bounding box
             cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
 
             # Texto

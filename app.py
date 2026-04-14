@@ -51,7 +51,7 @@ def generar_frames():
                 if det["Nivel_de_seguridad"] > 0.7
             ]
 
-            # 🚨 ACTUALIZAR ALERTA
+            #  ACTUALIZAR ALERTA
             if len(detecciones_validas) > 0:
                 personas_detectadas = len(detecciones_validas)
                 ultima_deteccion = f"{latitud}, {longitud}"
@@ -92,7 +92,7 @@ def generar_frames():
                b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
 
-# 🚨 API ALERTA
+#  API ALERTA
 @app.route('/estado_alerta')
 def estado_alerta():
     return jsonify({
@@ -114,7 +114,7 @@ def login():
             session['usuario'] = usuario
             return redirect('/')
         else:
-            error = "❌ Credenciales incorrectas"
+            error = " Credenciales incorrectas"
 
     return f'''
     <html>
@@ -136,7 +136,7 @@ def login():
     </head>
     <body>
         <div class="card">
-            <h2>🚁 Sistema de Rescate</h2>
+            <h2> Sistema de Rescate</h2>
             <form method="POST">
                 <input name="usuario" placeholder="Usuario"><br>
                 <input type="password" name="password" placeholder="Contraseña"><br>
@@ -261,7 +261,7 @@ def index():
             .btn-detener {{ background-color: red; color: white; }}
             .btn-logout {{ background-color: gray; color: white; }}
 
-            /* 🚨 ALERTA */
+            /*  ALERTA */
             .alerta {{
                 position: fixed;
                 top: 20px;
@@ -301,7 +301,7 @@ def index():
     <body>
 
         <div class="header">
-            🚁 Sistema de Detección de Personas en Inundaciones
+             Sistema de Detección de Personas en Inundaciones
         </div>
 
         <p><b>Usuario:</b> {session['usuario']}</p>
@@ -314,17 +314,17 @@ def index():
             </div>
 
             <div class="panel">
-                <a href="/iniciar"><button class="btn-iniciar">▶ Iniciar</button></a><br>
-                <a href="/pausar"><button class="btn-pausar">⏸ Pausar</button></a><br>
-                <a href="/detener"><button class="btn-detener">⛔ Detener</button></a><br>
-                <a href="/logout"><button class="btn-logout">🔓 Salir</button></a>
+                <a href="/iniciar"><button class="btn-iniciar"> Iniciar</button></a><br>
+                <a href="/pausar"><button class="btn-pausar"> Pausar</button></a><br>
+                <a href="/detener"><button class="btn-detener"> Detener</button></a><br>
+                <a href="/logout"><button class="btn-logout"> Salir</button></a>
             </div>
 
         </div>
 
-        <!-- 🚨 ALERTA CON BOTÓN -->
+        <!--  ALERTA CON BOTÓN -->
         <div id="alerta" class="alerta">
-            🚨 PERSONAS DETECTADAS 🚨<br><br>
+             PERSONAS DETECTADAS <br><br>
             <div id="info"></div><br>
 
             <button onclick="cerrarAlerta()" class="btn-cerrar">
@@ -358,7 +358,7 @@ def index():
                         "Personas: "+data.personas+"<br>"+
                         "Coordenadas: "+data.coordenadas;
 
-                    // 🔥 reinicia temporizador
+                    //  reinicia temporizador
                     if (timeoutAlerta) {{
                         clearTimeout(timeoutAlerta);
                     }}

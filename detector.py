@@ -3,6 +3,7 @@ import torch
 
 class PersonDetector:
     def __init__(self, model_path="runs/detect/train3/weights/best.pt"):
+
         # Detectar GPU
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         print(f"Usando dispositivo: {self.device}")
@@ -17,7 +18,7 @@ class PersonDetector:
             verbose=False,
             device=self.device,
             imgsz=630
-            # size optimizado para velocidad
+            
         )[0]
 
         detections = []
